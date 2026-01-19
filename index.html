@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="GTSyntax">
+    <meta property="og:title" content="Porsche Car Website">
+    <meta property="og:image" content="images/main-car.png">
+    <meta name="keywords" content="Porsche website design, single page car website, Porsche landing page, HTML CSS car website, responsive car website, modern car website design, sports car website, automotive website design, Porsche UI design, car showcase website">
+    <meta name="description" content="A modern, fully responsive single-page Porsche car website designed using only HTML and CSS. The layout includes 5–7 commonly used sections with a clean and professional design.">
+    <title>Porsche Car Website| GTSyntax Present Modern Responsive Single-Page Design</title>
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/128/5557/5557031.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Croissant+One&family=Elsie:wght@400;900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Fjalla+One&family=Poiret+One&display=swap" rel="stylesheet">
+</head>
+
+<style>
+
+    html, *{scroll-behavior: smooth;}
+    body
+    {
+        background-color: #1fe495;
+        font-family: "Poiret One", serif;
+        padding: 0%;
+        margin: 0px;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        ul{list-style: none;}
+        a{text-decoration: none;}
+    }
+    .nav-section{
+        width: 100%;
+        height: 10vh;
+        display: grid;
+        place-items: center;}
+    .nav-container{
+        width: 90%;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items:  center;
+        padding: 0px 10px;
+        }
+    .nav-content-left{
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        border-radius: 20px;
+        border: 1px solid black;
+        padding: 10px 15px;
+        transition: 0.5s;
+        cursor: pointer;
+        img{
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+        button{
+            background-color: transparent;
+            font-size: 1.5rem;
+            border: none;
+            font-family: "Poiret One", serif;
+            font-weight: bolder;
+            cursor: pointer;
+        } 
+    }
+    .nav-content-left:hover{
+            background-color: whitesmoke;
+            border-color: transparent;
+    }
+    .nav-content-mid{
+        font-family: "Elsie", serif;
+        font-size: 4rem;
+        font-weight: bold;
+        margin-left: -170px;
+        a{
+            color: black;
+        }
+
+    }
+    .nav-option-icon{
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        transition: 0.5s;
+        z-index: 100;
+    }
+    #nav-option {
+        display: none;
+    }
+    #nav-option:checked + label .nav-option-icon{
+        transform: rotate(45deg);
+    }
+    .nav-option-container
+    {
+        position: absolute;
+        transform: translateX(150px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        top: 15%;
+        transition: 0.6s;
+        z-index: 100;
+        width: 52%;
+        padding: 15px 30px;
+        border-radius: 30px;
+        box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.409);
+        background-color: whitesmoke;
+        scale: 0;
+    }
+    #nav-option:checked ~ .nav-option-container{
+        transform: translateX(-93%);
+        scale: 1;
+    }
+    .nav-option-list{
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        font-size: 4rem;
+        margin: 0%;
+        padding: 0%;
+        font-weight: bold;
+        font-family: "Fjalla One", sans-serif;  
+    }
+    .nav-option-item{
+        transition: 0.3s;
+        cursor: pointer;
+        width: 100%;
+        color: black;
+    }
+    .nav-option-item:hover{
+        scale: 1.05;
+        transform: translateX(50px);
+    }
+    .nav-car{
+        width: 30%;
+        height: 40%;
+        rotate: -310deg;
+        transition: 50s;
+    }
+    .nav-car:hover{
+        rotate: 0deg;
+    }
+    .home-section{
+        height: 100vh;
+        width: 100%;
+        display: grid;
+        place-items: center;
+    }
+    .home-container{
+        width: 90%;
+        height: 100%;
+    }
+    .home-tagline{
+        font-size: 5rem;
+        margin-top: 2%;
+        margin-bottom: 0%;
+        font-family: "Fjalla One", sans-serif;
+    }
+    .nav-contact-container{
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 200px;
+    }
+    .nav-contact-content{
+        width: 33%;
+        font-size: 1.2rem;
+        font-weight: lighter;
+        font-family: "Fjalla One", sans-serif;
+    }
+    .car-content{
+        display: grid;
+        place-items: center;
+    }
+    .nav-contact-details{
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+        font-family: "Fjalla One", sans-serif;
+        font-size: 1.5rem
+    }
+    .main-car{
+        width: 200px;
+        height: 350px;
+        transform: translateY(-30px);
+        filter: drop-shadow(0px 0px 16px black);
+        transition: 0.5s;
+        scale: 1;
+    }
+    .main-car:hover{    
+        filter: none;
+        scale: 0.96;
+    }
+    .nav-social-content{text-align: end;}
+    .nav-social-icon img{
+        width: 40px;
+        height: 40px;
+    }
+    .home-bottom-logo{width: 100%;}
+    .bottom-logo{
+        text-align: center;
+        font-family: "Elsie", serif;
+        font-size: 10rem;
+        font-weight: bold;
+        letter-spacing: 10px;
+        margin-top: 0%;
+        margin-bottom: 0%;
+    }
+    .about-section{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .about-container1{
+        background-image: url(images/car-blueprint2.png);
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-attachment: fixed;
+        color: white;
+        font-family: "Fjalla One", sans-serif;
+        text-align: center;
+    }
+    .about-heading1{
+        font-size: 12rem;
+        margin: 0%;
+        text-align: center;
+        font-weight: bolder;
+        letter-spacing: 10px;
+    }
+    .about-356{
+        font-size: 12rem;
+        margin: 0%;
+    }
+    .about-text1{
+        font-size: 4rem;
+        margin: 0%;
+    }
+    .about-container2{
+        background-image: url(images/car-blueprint.png);
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-attachment: fixed;
+        color: white;
+    }
+    .about-heading2{
+        text-align: end;
+        padding-top: 5%;
+        padding-right: 3.5%;
+        margin: 0%;
+        font-size: 10rem;
+        font-family: "Fjalla One", sans-serif;
+    }
+    .about-text2{
+        font-size: 3rem;
+        padding: 0% 3.5%;
+        text-align: start;
+        font-family: "Fjalla One", sans-serif;
+    }
+
+    .akira-section{
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .akira-container{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;    
+    }
+    .akira-content{
+        text-align: end;
+        padding: 3.5% 3.5%;
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+    .akira-heading{
+        font-size: 5rem;
+        font-family: "Fjalla One", sans-serif;
+    }
+    .akira-image{
+        width: 50%;
+        height: 100%;
+    }
+    .akira-bg{
+        width: 100%;
+        height: 100vh;
+        background-attachment: fixed;
+        background-size: cover;
+        font-family: "Fjalla One", sans-serif;
+        display: grid;
+        place-items: end;
+        p{
+            font-size: 10rem;
+            margin: 0%;
+            color: white;
+            padding: 3% 3%;
+        }
+    }
+    .video-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .overlay {
+      position: absolute;
+      top: 30%;
+      color: white;
+      text-align: center;
+      width: 100%;  
+      font-family: "Fjalla One", sans-serif;
+    }
+    .overlay h1 {font-size: 5rem;}
+    .overlay p {font-size: 1rem;}
+    .service-section{
+        width: 100%;
+        height: 120vh;
+    }
+    .service-container{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .service-heading-text{
+        height: 50%;
+        width: 35%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        rotate: -90deg;
+        margin-top: 8%;
+        /* background-color: brown; */
+    }
+    .service-heading{
+        font-size: 10rem;
+        margin: 0%;
+        text-align: center;
+        font-family: "Fjalla One", sans-serif;  
+    }
+    .service-subheading{
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin: 0%;
+    }
+    .service-keypoint{
+        height: 80%;
+        width: 65%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: start;
+        gap: 3rem;
+    }
+    .service-points{
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        font-size: 2rem;
+        margin: 0%;
+        margin: 0%;
+        gap: 1rem;
+        font-weight: bold;
+        img{
+             width: 50px;
+             height: 50px;
+        }
+    }
+    .gallary-section{
+        width: 100%;
+        height: 200vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .gallary-column{
+        width: 25%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+    }
+    .gallary-slider{
+        width: 100%;
+        height: 100%;
+        background-color: black;
+
+        img{
+            object-fit: cover;
+            object-position: center;
+            height: 50%;
+            width: 100%;
+        }
+    }
+    .book-section{
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: black;
+    }
+    .book-container{
+        width: 90%;
+        height: 90%;
+        display: flex;
+        align-items: center;
+        color: white;
+    }
+    .book-form{
+        width: 50%;
+        height: 90%;
+        font-family: "Fjalla One", sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: start;
+        form{
+            width: 100%;
+            height: 80%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+
+            input,button{
+            padding: 10px 15px;
+            width: 30%;
+            background-color: transparent;
+            border: 1px solid #f5f5f54b;
+            border-radius: 30px;
+            color: white;
+            transition: 0.3s;
+            }
+            textarea{
+            width: 70%;
+            height: 30%;
+            padding: 15px 20px;
+            background-color: transparent;
+            border: 1px solid #f5f5f54b;
+            border-radius: 20px;
+            color: white;
+            }
+            button:hover{
+                color: black;
+                background-color: white;
+                cursor: pointer;
+            }
+        }
+    }
+    .form-heading{
+        font-size: 4rem;
+        margin: 0%;
+    }
+    .form-img{
+        width: 50%; 
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        rotate: -90deg;
+    }
+    .footer-section{
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .footer-container{
+        width: 90%;
+        height: 90%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .footer-links-option{
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        width: 100%;
+    }
+    .footer-page-option ul, .footer-icon-option ul {
+        list-style: none;
+        font-size: 2rem;
+        margin: 0%;
+        font-family: "Fjalla One", sans-serif;
+        li{
+            color: black;
+            margin-top: 1rem;
+        }
+    }
+    .footer-car{
+        width: 50%;
+        height: 80%;
+    }
+    .footer-heading{
+         text-align: center;
+        font-family: "Elsie", serif;
+        font-size: 12rem;
+        margin: 0%;
+        font-weight: bolder;
+    }
+    .copy-right{
+        padding-bottom: 10px;
+        text-align: end;
+    }
+@media only screen and (max-width: 768px) {
+     body{overflow-x: hidden;}
+    .nav-container{width: 95%;}
+    .nav-content-left{padding: 4px 4px;
+        button{
+            font-size: 0.9rem;
+            font-weight: bold;
+            }
+        img{
+            width: 13px;
+            height: 13px;
+            }
+    }
+    .nav-content-mid{
+        font-size: 2.5rem;
+        margin-left: 0px;
+    }
+    .nav-option-icon{
+        width: 20px;
+        height: 20px;
+        padding: 5px;
+    }
+    .nav-option-container{
+        transform: translateX(40px);
+        width: 75%;
+        border-radius: 20px;
+        top: 11%;
+    }
+    .nav-option-list{font-size: 2rem;}
+    .nav-car{
+        width: 45%;
+        height: 70%;
+        transform: translateY(-30px);
+    }
+    .home-section{height: 75vh;}
+    .home-tagline{font-size: 3.8rem;}
+    .nav-contact-container{
+        flex-direction: column;
+        justify-content: start;
+    }
+    .nav-contact-content{width: 95%;}
+    .nav-social-content{text-align: start;}
+    .main-car{display: none;}
+    .nav-social-icon img{
+        width: 20px;
+        height: 20px;
+    }
+    .bottom-logo{
+        font-size: 3.6rem;
+        margin-top: 5%;
+    }
+    .about-container1{height: 35vh;}
+    .about-heading1{font-size: 5rem;}
+    .about-356{font-size: 5rem;}
+    .about-text1{font-size: 1.5rem;}
+    .about-heading2{
+        font-size: 3rem;
+        padding-top: 5%;
+    }
+    .about-container2{
+        display: none;
+    }
+     .about-text2{
+        font-size: 1rem;
+        text-align: start;
+    }
+    .overlay h1{font-size: 2rem;}
+    .akira-container{
+        flex-direction: column-reverse;
+        height: 100%;
+    }
+    .akira-image{
+        height: 90%;
+        width: 100%;
+    }
+    .akira-heading{
+        font-size: 2rem;
+        text-align: center;
+        margin: auto;
+    }
+    .akira-content{
+        font-size: 1rem;
+        text-align: center;
+    }
+    .akira-bg{
+        height: 70vh;
+        background-position: center;
+        background-size: 150% 100%;
+        p{font-size: 2rem;}
+    }
+    .video-container{height: 60vh;}
+    .overlay{
+        top: 0%;
+        color: black;
+    }
+    .service-section{height: 50vh;}
+    .service-container{
+        flex-direction: column;
+        gap: 5rem;
+    }
+    .service-heading-text{
+        height: auto;
+        rotate: 0deg;
+        width: 90%;
+    }
+    .service-heading{font-size: 6rem;}
+    .service-subheading{font-size: 1rem;}
+    .service-keypoint{
+        height: auto;
+        width: 90%;
+        gap: 1rem;
+    }
+    .service-points{
+        font-size: 1rem;
+        gap: 1rem;
+        img{
+            width: 10px;
+            height: 10px;
+        }
+    }
+    .gallary-section{
+        height: 50vh;
+        margin-top: 30%;
+    }
+    .gallary-slider{img{height: 100%;}}
+    .form-heading{
+        font-size: 2.5rem;
+        text-align: center;
+    }
+    .book-form{
+        width: 100%;
+        height: 100%    ;
+        text-align: center;
+        form{
+            width: 100%;
+            input{width: 100%;}
+            textarea{width: 100%; height: 20%;}
+        }
+    }
+    .form-img{display: none;}
+    .footer-section{ height: 50vh;}
+    .footer-page-option ul, .footer-icon-option ul{font-size: 1rem;}
+    .footer-car{
+        width: 120%;
+        height: 150%;
+    }
+    .footer-heading{font-size: 5rem;}
+}
+</style>
+
+<body>
+    <Header>
+        <div class="nav-section">
+            <div class="nav-container">
+                <div class="nav-content-left">
+                    <img src="https://cdn-icons-png.flaticon.com/128/9210/9210374.png" alt="right-arrow">
+                    <a href="https://api.whatsapp.com/send?phone=918595703558&amp;text=Hi+there+%F0%9F%91%8B%2C+Can+I+have+a+quote%2C+please" target="_blank" class="icon-bg" rel="nofollow">
+                        <button> Let's Talk</button>
+                    </a>
+                </div>
+                <div class="nav-content-mid logo">
+                    <a href="https://gtsyntax.com/">gtsyntax</a>
+                </div>
+                <nav>
+                    <div class="nav-content-right">
+                        <input type="checkbox" name="nav-option" id="nav-option">
+                        <label for="nav-option"><img src="https://cdn-icons-png.flaticon.com/128/748/748113.png" alt="nav_open_icon" class="nav-option-icon"></label>
+                        <div class="nav-option-container">
+                            <ul class="nav-option-list">
+                                <a href="#home"><li class="nav-option-item home">HOME</li></a>
+                                <a href="#about"><li class="nav-option-item about">ABOUT</li></a>
+                                <a href="#service"><li class="nav-option-item service">SERVICE</li></a>
+                                <a href="#gallary"><li class="nav-option-item gallary">GALLARY</li></a>
+                                <a href="#contact"><li class="nav-option-item blog">CONTACT</li></a>
+                            </ul>
+                            <img src="images/main-car.png" alt="nav-car_img" class="nav-car">
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </Header>
+    <main>
+        <section id="home">
+            <div class="home-section">
+            <div class="home-container">
+                <p class="home-tagline">Let's Create Something <br> That Lasts</p>
+                <div class="nav-contact-container">
+                    <div class="email-content nav-contact-content">
+                        <p>CONTACT US</p>
+                        <a href="mailto:3gtsyntax@gmail.com" class="nav-contact-details">3gtsyntax@gmail.com</a>
+                    </div>
+                    <div class="car-content nav-contact-content">
+                        <!-- <p>VISIT NOW</p>
+                        <address class="contact-details">1011 Budapest, Hungary Bem rakpart 25/B</address> -->
+                        <img src="images/main-car.png" alt="home_porsche_car" class="main-car">
+                    </div>
+                    <div class="nav-social-content nav-contact-content">
+                        <p>FOLLOW US</p>
+                        <div class="nav-social-icon">
+                            <a href="https://www.instagram.com/gtsyntax/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/128/18522/18522004.png" alt="instagram"></a>
+                            <a href="https://x.com/3gtsyntax" target="_blank"><img src="https://cdn-icons-png.flaticon.com/128/5968/5968958.png" alt="twitter"></a>
+                            <a href="https://in.pinterest.com/GTSyntax/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/128/25/25698.png" alt="pinterset"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="home-bottom-logo">
+                    <p class="bottom-logo">gtsyntax</p>
+                </div>  
+            </div>
+        </div>
+        </section>
+        <section id="about">
+            <div class="about-section">
+                <div class="about-container1">
+                    <div class="about-content1">
+                        <p class="about-356">356</p>
+                        <p class="about-text1">Feel the Power & Live the Legacy.</p>
+                        <p class="about-heading1">Porsche</p>
+                    </div>
+                </div>
+                <div class="about-container2">
+                    <div class="about-content2">
+                        <p class="about-heading2">Porsche 1931</p>
+                        <p class="about-text2">Porsche represents the perfect balance of power, elegance, and innovation. 
+                        Designed with precision engineering and iconic styling, Porsche cars deliver an exceptional driving
+                        experience where performance meets luxury.
+                    </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="akira">
+            <div class="akira-section">
+                <div class="akira-container">
+                    <img src="images/akira-main.webp" class="akira-image" alt="akira">
+                    <div class="akira-content">
+                        <p class="akira-heading">Akira Nakai San</p>
+                        <p class="akira-about">A Japanese tuner specializing in custom wide-body kits for air-cooled Porsche models. Each RWB Porsche is unique, with Nakai personally performing the modifications. His style is known for aggressive, track-focused aesthetics.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="akira-bg1 akira-bg" style="background-image: url(images/akira-bg1.jpg);"><p>#1</p></div>
+            <div class="akira-bg2 akira-bg" style="background-image: url(images/akira-bg2.webp);"><p>#2</p></div>
+            <div class="akira-bg3 akira-bg" style="background-image: url(images/akira-bg3.jpg);"><p>#3</p></div>
+            <div class="akira-bg4 akira-bg" style="background-image: url(images/akira-bg4.jpg);"><p>#4</p></div>
+        </section>
+        <section id="car-models" class="video">
+           <div class="video-container">
+               <video autoplay muted loop>
+                   <source src="images/Hjemmeside-SCG-Frontbanner_LOW-RES.mp4" type="video/mp4">
+                   Your browser does not support video.
+               </video>
+               <!-- Overlay Text -->   
+               <div class="overlay">
+                   <h1>Start Your Engine Now</h1>
+                   <p>#Technology | #Design | #GTSyntax</p>
+               </div>
+           </div>
+       </section>
+       <section id="service">
+        <div class="service-section">
+            <div class="service-container">
+                <div class="service-heading-text">
+                    <p class="service-heading">Services</p>
+                    <p class="service-subheading">Make your decision memorable</p>
+                </div>
+                <div class="service-keypoint">
+                    <p class="service-points"><img src="images/porsche_car_wheel.png" alt="Porsche_wheel_icon" class="porche-icon"> Hassle-free and easy customization options</p>
+                    <p class="service-points"><img src="images/porsche_car_wheel.png" alt="Porsche_wheel_icon" class="porche-icon"> On-time delivery to any location</p>
+                    <p class="service-points"><img src="images/porsche_car_wheel.png" alt="Porsche_wheel_icon" class="porche-icon"> Only a few steps to replace your Porsche</p>
+                    <p class="service-points"><img src="images/porsche_car_wheel.png" alt="Porsche_wheel_icon" class="porche-icon"> Quick solutions for any technical problem</p>
+                    <p class="service-points"><img src="images/porsche_car_wheel.png" alt="Porsche_wheel_icon" class="porche-icon"> Smooth and stress-free replacement experience</p>
+                    <p class="service-points"><img src="images/porsche_car_wheel.png" alt="Porsche_wheel_icon" class="porche-icon"> Trusted service with a focus on quality and speed</p>
+                    <p class="service-points"><img src="images/porsche_car_wheel.png" alt="Porsche_wheel_icon" class="porche-icon"> Friendly service designed for your convenience</p>
+                </div>
+            </div>
+        </div>
+       </section>
+       <section id="gallary">
+        <div class="gallary-section">
+            <div class="gallary-column gallary-column1">
+                <marquee class="gallary-slider" scrollamount="20" loop="infinite" onMouseOver="this.stop()" onMouseOut="this.start()" behavior="alternate" direction="up">
+                    <img src="https://i.pinimg.com/736x/20/c0/76/20c07602d390e974a8c3b3666f6a5359.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/d4/9c/24/d49c24a2d9abb36bbea9cad79502b2a9.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/c0/fc/29/c0fc296f22b1fcd2e988feab3216da90.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/4f/7d/e1/4f7de132e3aa19e94587eb7893a3b7cc.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/9c/b4/bf/9cb4bfb7ec276372d69229fab18f9e33.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/80/08/62/800862188ca5c2978ac14689f56bf0f8.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/75/dc/76/75dc7684f1413d54cf1adecafc0d9a13.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/d2/b8/02/d2b802070b6f90a0cf79da6baafa3ef2.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/3e/d2/b1/3ed2b14c8d9bf89720dcaefac0b3b541.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/7d/dd/4b/7ddd4b92de24cbf0c3c51e51ea77b264.jpg" alt="Porsche_Car_Img">
+                </marquee>
+            </div>
+            <div class="gallary-column gallary-column2">
+                <marquee class="gallary-slider" scrollamount="10" loop="infinite" onMouseOver="this.stop()" onMouseOut="this.start()" behavior="alternate" direction="down">
+                    <img src="https://i.pinimg.com/736x/6e/d2/8c/6ed28c70c5496bacd679c0f27a4ea0a9.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/ce/e9/b4/cee9b4d7f5fa87dea5ee2ba488405d2c.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/15/71/81/15718149c05efcf1a5c31144dc6e8cc1.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/7b/4d/65/7b4d657fa36e5632fd32fcb562a6102d.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/9c/c2/cc/9cc2cc6f411ce7827ec20e4db7882809.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/dd/96/08/dd9608532bd113c90b4c3237dd5bd786.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/28/ca/85/28ca8526040df64078588cad8312805b.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/d6/59/72/d65972ad81b9f39ce6e015015fa6f77c.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/a5/b5/09/a5b5092ab5fc11ccf3f29de0a88aa925.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/93/c9/b3/93c9b392fd6c28ae2c092a51d0fae1a2.jpg" alt="Porsche_Car_Img">
+                </marquee>
+            </div>
+            <div class="gallary-column gallary-column3">
+                <marquee class="gallary-slider" scrollamount="15" loop="infinite" onMouseOver="this.stop()" onMouseOut="this.start()" behavior="alternate" direction="up">
+                    <img src="https://i.pinimg.com/1200x/84/80/93/8480939ec6463db6eae3f8d757024b08.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/57/d3/fd/57d3fd1f33a78a996f3971719b582dbb.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/e6/5a/4e/e65a4eef66cf79878f5d5c9ee3c7c6a7.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/ad/54/7f/ad547ff067882967eefc4ad6c3d54eec.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/b2/48/a7/b248a7f6ca4204330861c5cca53d415c.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/32/7a/fb/327afb3094a8b893de83001243ec0ef8.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/5e/1b/5e/5e1b5edcc900e590cc2e602cd3bc5a1e.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/7a/78/87/7a788799b7a2023bd21c7c8d5965f647.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/49/20/18/4920186a8a5dfea63291d3f8ac3b3dfe.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/26/c3/c5/26c3c523289d33488bab9f70845ad83c.jpg" alt="Porsche_Car_Img">
+                </marquee>
+            </div>
+            <div class="gallary-column gallary-column4">
+                <marquee class="gallary-slider" scrollamount="25" loop="infinite" onMouseOver="this.stop()" onMouseOut="this.start()" behavior="alternate" direction="down">
+                    <img src="https://i.pinimg.com/736x/0c/4a/17/0c4a17014b60c6a4050c9ff31e61e518.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/b3/db/2d/b3db2d70fb13d4c004684fce5e1dd2e1.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/7e/39/a3/7e39a37843a96df92ec94a6ef7773505.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/bf/b4/6b/bfb46b6fe1c53eebf42e942d8a6c3215.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/d5/77/39/d57739c4d118d8cbef497a9f743dcd92.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/43/6d/b2/436db2442c4cab3c2622da077d416d27.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/79/f0/3c/79f03c4f9a9e3cd36e936ec236cc85a1.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/c9/e9/99/c9e999cd1b475919fa73d1fc8fbc1970.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/736x/09/1c/17/091c1767829a07cac6f5c3d6a1008a21.jpg" alt="Porsche_Car_Img">
+                    <img src="https://i.pinimg.com/1200x/0e/e0/3e/0ee03e0d7e40dba87ed28da24ca8a3e9.jpg" alt="Porsche_Car_Img">
+                </marquee>
+            </div>
+        </div>
+       </section>
+        <section id="contact">
+            <div class="book-section">
+                <div class="book-container">
+                    <div class="book-form">
+                        <p class="form-heading">
+                            BOOK YOUR PORSCHE
+                        </p>
+                        <form action="submit">
+                            <input type="text" name="username" id="username" placeholder="Name" required>
+                            <input type="email" name="email" id="email" placeholder="Email" required>
+                            <input type="text" name="address" id="address" placeholder="Location" required>
+                            <input type="text" name="porsche-model" id="porsche-model" placeholder="Porsche Model" required>
+                            <textarea name="msg" id="msg" placeholder="Write Your Message..."></textarea>
+                            <button type="reset">Submit</button>
+                        </form>
+                    </div>
+                    <img src="images/contact_porsche.png" alt="Form_Car_Image" class="form-img">
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-section">
+            <div class="footer-container">
+                <div class="footer-links-option">
+                    <div class="footer-page-option">
+                        <ul>
+                            <a href="#home"><li>HOME</li></a>
+                            <a href="#about"><li>ABOUT</li></a>
+                            <a href="#akira"><li>CUSTOMIZATION</li></a>
+                            <a href="#service"><li>SERVICE</li></a>
+                            <a href="#gallary"><li>GALLARY</li></a>
+                            <a href="#contact"><li>Book Now</li></a>
+                        </ul>
+                    </div>
+                    <div class="footer-icon-option">
+                        <ul>
+                            <a href="https://www.instagram.com/gtsyntax/" target="_blank"><li>INSTAGRAM</li></a>
+                            <a href="https://x.com/3gtsyntax" target="_blank"><li>TWITTER</li></a>
+                            <a href="https://in.pinterest.com/GTSyntax/" target="_blank"><li>PINTERSET</li></a>
+                        </ul>
+                    </div>
+                    <a href="#home"><img class="footer-car" src="images/main-car.png" alt="Footer_Porsche_Car_Img"></a>
+                </div>
+                <a href="https://gtsyntax.com/" style="color: black;"><p class="footer-heading">gtsyntax</p></a>
+                <p class="copy-right">| All Copy Right By GTSyntax © 2025 | Made By Tarun |</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
